@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de Software — 4º semestre · Aulas</title>
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf9;--line:#e6dccb;--tx:#1d1712;--mut:#6f6254;--g:#b5481f;--gs:#f6e3d6;--b:#5f7d16;--bs:#ecf2d9;--r:#d7362b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;font-feature-settings:"ss01";background:var(--bg);color:var(--tx)}
+/* HERO */
+.hero{position:relative;min-height:min(78vh,640px);overflow:hidden;display:flex;align-items:center;background:#f6efe4}
+.hero img{position:absolute;top:-3%;left:26%;width:78%;height:106%;object-fit:cover;object-position:right center;will-change:transform;transition:transform .25s ease-out}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f6efe4 0%,#f6efe4 26%,#f6efe400 44%)}
+.hero-tx{position:relative;z-index:1;padding:40px clamp(24px,6vw,88px);max-width:640px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g);background:var(--gs);padding:6px 14px;border-radius:99px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(42px,6.4vw,76px);line-height:.98;margin:18px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:400}
+h1 span{color:var(--g)}
+.hero p{font-size:19px;color:var(--mut);margin:0 0 26px;line-height:1.5}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px;box-shadow:0 6px 18px #b5481f44;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px #b5481f66}
+.palco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rc{position:absolute;width:86px;height:110px;margin:-110px 0 0 -43px;pointer-events:auto;cursor:crosshair;transform-origin:50% 100%}
+.rc svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 5px #0005)}
+.rc .vira{transform-origin:35px 60px;transition:transform .25s}
+.rc.esq .vira{transform:scaleX(-1)}
+.rc .corpo{transform-origin:35px 80px}
+.rc .rabo{transform-origin:33px 52px}
+.rc .bE,.rc .bD{transform-origin:30px 34px}.rc .bD{transform-origin:40px 34px}
+.rc .pE{transform-origin:30px 62px}.rc .pD{transform-origin:40px 62px}
+.rc .ant path{transform-origin:35px 14px}
+.rc .ant path:first-child{animation:ant1 1.1s ease-in-out infinite alternate}
+.rc .ant path:last-child{animation:ant1 .9s ease-in-out infinite alternate-reverse}
+@keyframes ant1{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+/* andar */
+.rc.anda .pE{animation:passo .28s ease-in-out infinite alternate}
+.rc.anda .pD{animation:passo .28s ease-in-out infinite alternate-reverse}
+.rc.anda .corpo{animation:quica .14s ease-in-out infinite alternate}
+.rc.anda .bE{animation:passo .28s infinite alternate-reverse}.rc.anda .bD{animation:passo .28s infinite alternate}
+.rc.foge .pE,.rc.foge .pD{animation-duration:.1s}.rc.foge .corpo{animation-duration:.06s}
+@keyframes passo{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes quica{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+/* rebolado: agacha, o rabo vai e volta, braço na cintura */
+.rc.reb .corpo{animation:agacha .76s ease-in-out infinite}
+.rc.reb .rabo{animation:rebola .19s ease-in-out infinite alternate}
+.rc.reb .bE{transform:rotate(60deg)}.rc.reb .bD{animation:acena .38s ease-in-out infinite alternate}
+.rc.reb .pE{transform:rotate(-20deg)}.rc.reb .pD{transform:rotate(20deg)}
+@keyframes agacha{0%,100%{transform:translateY(0)}50%{transform:translateY(5px) scaleY(.95)}}
+@keyframes rebola{from{transform:rotate(-22deg) translateX(-3px)}to{transform:rotate(18deg) translateX(3px)}}
+@keyframes acena{from{transform:rotate(-150deg)}to{transform:rotate(-115deg)}}
+/* giro + braços pra cima */
+.rc.giro .corpo{animation:gira .9s cubic-bezier(.5,0,.5,1) infinite}
+.rc.giro .bE{animation:alto .22s infinite alternate}.rc.giro .bD{animation:alto .22s infinite alternate-reverse}
+.rc.giro .rabo{animation:rebola .3s infinite alternate}
+@keyframes gira{0%{transform:scaleX(1)}25%{transform:scaleX(.15)}50%{transform:scaleX(-1)}75%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+@keyframes alto{from{transform:rotate(-160deg)}to{transform:rotate(-130deg)}}
+/* passinho lateral */
+.rc.lado .corpo{animation:lado .5s ease-in-out infinite alternate}
+.rc.lado .rabo{animation:rebola .25s infinite alternate}
+.rc.lado .bE{animation:acena .25s infinite alternate}.rc.lado .bD{animation:acena .25s infinite alternate-reverse}
+@keyframes lado{from{transform:translateX(-6px) rotate(-6deg)}to{transform:translateX(6px) rotate(6deg)}}
+/* pega */
+.rc.pego{pointer-events:none}
+.rc.pego svg{animation:esmaga .35s forwards}
+@keyframes esmaga{40%{transform:scale(1.2,.6)}100%{transform:scale(1.6,.05);opacity:0}}
+.selo{position:absolute;z-index:3;transform:translate(-50%,-100%) rotate(-8deg);font:800 11px Consolas,monospace;letter-spacing:.06em;color:var(--r);border:2px solid var(--r);padding:4px 8px;border-radius:4px;background:#fffdf9e0;animation:selo 1.6s forwards;pointer-events:none;white-space:nowrap}
+@keyframes selo{0%{transform:translate(-50%,-100%) rotate(-8deg) scale(2);opacity:0}15%{transform:translate(-50%,-100%) rotate(-8deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) rotate(-8deg)}}
+.fala{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px) scale(.6);opacity:0;background:var(--tx);color:#fff;font:600 12.5px "Segoe UI",sans-serif;padding:7px 11px;border-radius:12px;white-space:nowrap;transition:.25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.fala::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--tx)}
+.rc.falando .fala{opacity:1;transform:translate(-50%,-6px) scale(1)}
+.denovo{margin-left:10px;font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--tx)}
+.placar{margin-top:18px;font-size:14px;color:var(--mut);min-height:20px}
+/* BARRA */
+.barra{position:sticky;top:0;z-index:5;background:#f6f1e8e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra-in{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--mut);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--g);color:var(--tx)}
+.chip.on{background:var(--tx);border-color:var(--tx);color:#fff}
+input[type=search]{margin-left:auto;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;width:min(260px,100%)}
+input[type=search]:focus{outline:2px solid var(--g);border-color:transparent}
+.prog{width:100%;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.prog-b{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog-b i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),#e07a3e);border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* CARDS */
+main{max-width:1140px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,box-shadow .25s,border-color .25s}
+.card.vis{opacity:1;transform:none}
+.card:hover{box-shadow:0 14px 34px #1c2b241a;border-color:#e2b79c;transform:translateY(-4px)}
+.card.hide{display:none}
+.topo{display:flex;align-items:center;gap:14px}
+.num{flex:none;width:54px;height:54px;border-radius:12px;font-family:Consolas,monospace;display:grid;place-items:center;font-weight:800;font-size:21px;background:var(--gs);color:var(--g)}
+.card[data-b="3"] .num,.card[data-b="4"] .num{background:var(--bs);color:var(--b)}
+.bloco{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.card h2{margin:2px 0 0;font-family:Georgia,serif;font-size:20px;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5;flex:1}
+.acoes{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px dashed var(--line)}
+.abrir{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;color:var(--g);padding:8px 0}
+.abrir::after{content:"→";transition:transform .2s}
+.card:hover .abrir::after{transform:translateX(4px)}
+.feita{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);cursor:pointer;user-select:none}
+.feita input{width:18px;height:18px;accent-color:var(--g);cursor:pointer}
+.card.dada{background:linear-gradient(180deg,#fbf0e6,#fff)}
+.card.dada .num::after{content:"✓";position:absolute;top:14px;left:58px;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px;display:none}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 24px 40px}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12px}
+@media (max-width:760px){.hero::after{background:linear-gradient(180deg,#f6efe4f2 0%,#f6efe4cc 55%,#f6efe440 100%)}input[type=search]{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <img src="img/hero.png" alt="" id="heroImg">
+  <div class="hero-tx">
+    <span class="tag">4º semestre · DEV CODE</span>
+    <h1>Teste de<br><em>Software</em></h1>
+    <p>Onde tem software, tem barata escondida. Em 10 aulas, a turma aprende a achar, registrar e despejar cada uma — antes que o usuário encontre.</p>
+    <a class="cta" href="#aulas">Ver as aulas ↓</a>
+    <div class="placar" id="placar">Tem baratas dançando no teclado. Chegue perto e elas fogem. Clique para registrar o defeito.</div>
+  </div>
+</section>
+
+<div class="barra" id="aulas">
+  <div class="barra-in">
+    <div class="chips" id="chips"></div>
+    <input id="busca" type="search" placeholder="Buscar tema…" aria-label="Buscar aula">
+    <div class="prog"><span id="progTx">0 de 10 aulas dadas</span><div class="prog-b"><i id="progB"></i></div></div>
+  </div>
+</div>
+
+<main id="lista"><div class="vazio" id="vazio">Nenhuma aula com esse tema.</div></main>
+<footer>Dentro dos slides: <kbd>←</kbd> <kbd>→</kbd> navegam e <kbd>F</kbd> deixa em tela cheia. Aqui: aperte <kbd>1</kbd>…<kbd>0</kbd> para abrir a aula.</footer>
+
+<script>
+const blocos=["Todas","Fundamentos","Níveis e tipos","Planejamento","Execução e entrega"];
+const aulas=[
+ [1,"Por que testar?","Erro, defeito e falha, os 7 princípios e o primeiro teste visual no DEV CODE."],
+ [1,"Teste unitário","Testar a menor parte do código: entradas, saídas e valores-limite."],
+ [2,"Integração, sistema e aceitação","Os níveis de teste, do encaixe entre partes até o aceite do cliente."],
+ [2,"Regressão e teste paralelo","Garantir que o que funcionava continua funcionando a cada versão."],
+ [2,"Performance, estresse e recuperação","Tempo de resposta, sobrecarga e como o sistema volta depois da falha."],
+ [2,"Teste de segurança","Validação de entradas e falhas comuns, só no site de prática."],
+ [3,"Análise de risco e plano de teste","Priorizar pelo risco e montar o plano de teste."],
+ [3,"Ambiente, equipe e casos de teste","Onde e com quem testar, e como escrever bons casos de teste."],
+ [4,"Gestão de teste e de defeitos","Ciclo de vida do defeito, severidade × prioridade e issues no GitHub."],
+ [4,"Relatório, normas e projeto final","Relatório de conclusão, ISO 29119 e 25010, CTFL e projeto final."]
+];
+const url=n=>`https://lais666.github.io/teste-software-aula-${n}/`;
+const L=document.getElementById('lista'),vazio=document.getElementById('vazio');
+const dadas=new Set(JSON.parse(localStorage.getItem('tsf-dadas')||'[]'));
+aulas.forEach(([b,t,d],i)=>{const n=String(i+1).padStart(2,'0');
+ vazio.insertAdjacentHTML('beforebegin',`<article class="card${dadas.has(n)?' dada':''}" data-b="${b}" data-n="${n}">
+  <div class="topo"><div class="num">${n}</div><div><div class="bloco">Aula ${n} · ${blocos[b]}</div><h2>${t}</h2></div></div>
+  <p>${d}</p>
+  <div class="acoes"><a class="abrir" href="${url(n)}" target="_blank" rel="noopener">Abrir slides</a>
+  <label class="feita"><input type="checkbox"${dadas.has(n)?' checked':''}> já dei esta</label></div></article>`)});
+const cards=[...L.querySelectorAll('.card')];
+// progresso
+const prog=()=>{document.getElementById('progTx').textContent=`${dadas.size} de 10 aulas dadas`;document.getElementById('progB').style.width=dadas.size*10+'%';localStorage.setItem('tsf-dadas',JSON.stringify([...dadas]))};
+cards.forEach(c=>c.querySelector('input').onchange=e=>{const n=c.dataset.n;e.target.checked?dadas.add(n):dadas.delete(n);c.classList.toggle('dada',e.target.checked);prog()});prog();
+// filtros
+let bloco=0,q='';
+const C=document.getElementById('chips');
+blocos.forEach((t,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=t;b.onclick=()=>{bloco=i;[...C.children].forEach((x,j)=>x.classList.toggle('on',j==i));filtra()};C.append(b)});
+document.getElementById('busca').oninput=e=>{q=e.target.value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');filtra()};
+function filtra(){let v=0;cards.forEach(c=>{const ok=(!bloco||c.dataset.b==bloco)&&c.textContent.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q);c.classList.toggle('hide',!ok);if(ok)v++});vazio.style.display=v?'none':'block'}
+// entrada escalonada
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);setTimeout(()=>e.target.classList.add('vis'),(i%3)*90);io.unobserve(e.target)}}),{threshold:.15});
+cards.forEach(c=>io.observe(c));
+// atalhos 1..0
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;const k='1234567890'.indexOf(e.key);if(k>=0)window.open(url(String(k+1).padStart(2,'0')),'_blank')});
+// parallax do hero
+const H=document.getElementById('hero'),I=document.getElementById('heroImg');
+const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!reduz)H.onmousemove=e=>{const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;I.style.transform=`translate(${-x*18}px,${-y*12}px) scale(1.02)`};
+H.onmouseleave=()=>I.style.transform='';
+// ===== baratas: andam, dançam, provocam e fogem do cursor =====
+const ROACH=`<div class="fala"></div><svg viewBox="0 0 70 90"><g class="vira"><g class="corpo">
+<g class="ant" stroke="#3a2412" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M33 14 C26 2 16 0 8 3"/><path d="M38 14 C45 2 55 0 63 3"/></g>
+<g class="pE"><path d="M30 62 L24 76 L27 87" stroke="#4a2c15" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="pD"><path d="M40 62 L46 76 L43 87" stroke="#4a2c15" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="rabo"><ellipse cx="33" cy="58" rx="15" ry="13" fill="#7a4220"/><path d="M20 54 Q33 49 46 54 M20 60 Q33 55 46 60 M22 66 Q33 61 44 66" stroke="#5a2e14" stroke-width="1.3" fill="none"/><path d="M33 34 C18 40 15 60 22 72 C27 62 30 48 33 34Z" fill="#9b4f23"/><path d="M22 70 C24 58 28 46 32 37" stroke="#c97a45" stroke-width="1.2" fill="none" opacity=".7"/></g>
+<path d="M28 32 Q35 28 42 32 L44 48 Q35 53 26 48Z" fill="#8a4d26"/><path d="M29 38 H41 M28 44 H42" stroke="#5a2e14" stroke-width="1"/>
+<g class="bE"><path d="M30 34 L20 44 L14 40" stroke="#4a2c15" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="bD"><path d="M40 34 L50 44 L56 40" stroke="#4a2c15" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="35" cy="21" rx="8" ry="8.5" fill="#6b3a1c"/><rect x="28" y="17" width="15" height="5" rx="2.5" fill="#111"/><path d="M30 26 Q35 30 40 26" stroke="#2b1a0e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g></g></svg>`;
+const FALAS=["Achou que o código tava limpo?","Moro na linha 42. Pode vir.","Sem caso de teste, sem despejo!","Tá olhando o quê, testador?","Passou no teste? Só porque eu deixei.","Ninguém roda regressão aqui, né?","Vai relatar ou vai ficar olhando?","Esse deploy é meu apartamento."];
+const DANCAS=['reb','giro','lado','reb'];
+const P=document.getElementById('placar'),palco=document.createElement('div');palco.className='palco';H.append(palco);
+let pegos=0,total=4,mx=-999,my=-999;
+H.addEventListener('mousemove',e=>{const r=H.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+H.addEventListener('mouseleave',()=>{mx=my=-999});
+const area=()=>{const r=H.getBoundingClientRect();return{x0:r.width*.42,x1:r.width*.93,y0:r.height*.68,y1:r.height*.93}};
+function solta(){const a=area(),el=document.createElement('div');el.className='rc';el.innerHTML=ROACH;palco.append(el);
+ const R={el,x:a.x0+Math.random()*(a.x1-a.x0),y:a.y0+Math.random()*(a.y1-a.y0),tx:0,ty:0,modo:'',ate:0,vivo:true,fala:el.querySelector('.fala')};
+ const set=m=>{R.modo=m;el.className='rc '+m+(R.dir<0?' esq':'')};
+ const alvo=()=>{const a=area();R.tx=a.x0+Math.random()*(a.x1-a.x0);R.ty=a.y0+Math.random()*(a.y1-a.y0);set('anda');R.vel=1.3};
+ const dancar=()=>{set(DANCAS[Math.random()*DANCAS.length|0]);R.ate=performance.now()+2200+Math.random()*2600;
+  if(Math.random()<.55)falar()};
+ const falar=t=>{R.fala.textContent=t||FALAS[Math.random()*FALAS.length|0];el.classList.add('falando');clearTimeout(R.tf);R.tf=setTimeout(()=>el.classList.remove('falando'),2200)};
+ R.set=set;R.alvo=alvo;R.dancar=dancar;R.falar=falar;
+ el.onmouseenter=()=>{if(R.modo!=='foge')falar(["Ih, achou!","Calma, testador!","Não me relata!"][Math.random()*3|0])};
+ el.onclick=e=>{e.stopPropagation();if(!R.vivo)return;R.vivo=false;el.classList.remove('falando');el.classList.add('pego');pegos++;
+  const s=document.createElement('div');s.className='selo';s.textContent=`DEFEITO #${String(pegos).padStart(2,'0')} REGISTRADO`;s.style.left=R.x+'px';s.style.top=(R.y-40)+'px';H.append(s);
+  setTimeout(()=>{el.remove();s.remove()},1600);
+  P.innerHTML=pegos<total?`${pegos} de ${total} defeitos registrados. Ainda tem barata rebolando…`:'Todos os defeitos registrados. Apartamento limpo — pode lançar. <button class="denovo" onclick="recomeca()">soltar de novo</button>'};
+ alvo();bichos.push(R)}
+const bichos=[];
+window.recomeca=()=>{pegos=0;P.textContent='Elas voltaram. Sempre voltam.';for(let i=0;i<total;i++)setTimeout(solta,i*350)};
+let ult=performance.now();
+function passo(t){const dt=Math.min(40,t-ult)/16;ult=t;
+ for(const R of bichos){if(!R.vivo)continue;
+  const dx=R.x-mx,dy=R.y-40-my,d=Math.hypot(dx,dy);
+  if(d<95&&R.modo!=='foge'){const a=area();R.tx=Math.max(a.x0,Math.min(a.x1,R.x+dx/d*220));R.ty=Math.max(a.y0,Math.min(a.y1,R.y+dy/d*60+30*(Math.random()-.5)));R.vel=5.5;R.set('anda foge');if(Math.random()<.5)R.falar(["Fuiii!","Aqui não!","Pega se puder!"][Math.random()*3|0])}
+  if(R.modo.startsWith('anda')){const ex=R.tx-R.x,ey=R.ty-R.y,dd=Math.hypot(ex,ey);
+   if(dd<3){R.dancar()}else{const v=Math.min(dd,R.vel*dt);R.x+=ex/dd*v;R.y+=ey/dd*v;const nd=ex<0?-1:1;if(nd!==R.dir){R.dir=nd;R.el.classList.toggle('esq',nd<0)}}}
+  else if(t>R.ate)R.alvo();
+  R.el.style.left=R.x+'px';R.el.style.top=R.y+'px';R.el.style.zIndex=Math.round(R.y)}
+ requestAnimationFrame(passo)}
+requestAnimationFrame(passo);for(let i=0;i<total;i++)setTimeout(solta,500+i*450);
+</script>
+</body>
+</html>
