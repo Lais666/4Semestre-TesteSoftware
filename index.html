@@ -21,6 +21,11 @@ h1 span{color:var(--g)}
 .hero p{font-size:19px;color:var(--mut);margin:0 0 26px;line-height:1.5}
 .cta{display:inline-flex;gap:10px;align-items:center;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px;box-shadow:0 6px 18px #b5481f44;transition:transform .2s,box-shadow .2s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px #b5481f66}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta2{background:#fffdf9;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.cta2:hover{box-shadow:inset 0 0 0 2px var(--g),0 10px 24px #b5481f33}
+.apo{text-decoration:none;font-weight:600;font-size:14px;color:var(--mut);padding:8px 0}
+.apo:hover{color:var(--g)}
 .palco{position:absolute;inset:0;z-index:2;pointer-events:none}
 .rc{position:absolute;width:86px;height:110px;margin:-110px 0 0 -43px;pointer-events:auto;cursor:crosshair;transform-origin:50% 100%}
 .rc svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 5px #0005)}
@@ -118,7 +123,8 @@ kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-
     <span class="tag">4º semestre · DEV CODE</span>
     <h1>Teste de<br><em>Software</em></h1>
     <p>Onde tem software, tem barata escondida. Em 10 aulas, a turma aprende a achar, registrar e despejar cada uma — antes que o usuário encontre.</p>
-    <a class="cta" href="#aulas">Ver as aulas ↓</a>
+    <div class="ctas"><a class="cta" href="#aulas">Ver as aulas ↓</a>
+    <a class="cta cta2" href="apostila-teste-de-software.pdf" target="_blank" rel="noopener">📘 Apostila (PDF)</a></div>
     <div class="placar" id="placar">Tem baratas dançando no teclado. Chegue perto e elas fogem. Clique para registrar o defeito.</div>
   </div>
 </section>
@@ -148,6 +154,7 @@ const aulas=[
  [4,"Gestão de teste e de defeitos","Ciclo de vida do defeito, severidade × prioridade e issues no GitHub."],
  [4,"Relatório, normas e projeto final","Relatório de conclusão, ISO 29119 e 25010, CTFL e projeto final."]
 ];
+const capitulo=[5,27,45,60,74,87,99,111,123,139]; // página de cada capítulo na apostila
 const url=n=>`https://lais666.github.io/teste-software-aula-${n}/`;
 const L=document.getElementById('lista'),vazio=document.getElementById('vazio');
 const dadas=new Set(JSON.parse(localStorage.getItem('tsf-dadas')||'[]'));
@@ -156,6 +163,7 @@ aulas.forEach(([b,t,d],i)=>{const n=String(i+1).padStart(2,'0');
   <div class="topo"><div class="num">${n}</div><div><div class="bloco">Aula ${n} · ${blocos[b]}</div><h2>${t}</h2></div></div>
   <p>${d}</p>
   <div class="acoes"><a class="abrir" href="${url(n)}" target="_blank" rel="noopener">Abrir slides</a>
+  <a class="apo" href="apostila-teste-de-software.pdf#page=${capitulo[i]}" target="_blank" rel="noopener">📘 Apostila</a>
   <label class="feita"><input type="checkbox"${dadas.has(n)?' checked':''}> já dei esta</label></div></article>`)});
 const cards=[...L.querySelectorAll('.card')];
 // progresso
